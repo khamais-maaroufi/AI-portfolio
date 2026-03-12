@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khemais Maaroufi | IT Support Technician</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #00d4aa;
+            --secondary: #7c3aed;
+            --dark: #0a0a0f;
+            --dark-card: #12121a;
+            --text: #e4e4e7;
+            --text-muted: #a1a1aa;
+            --gradient: linear-gradient(135deg, #00d4aa 0%, #7c3aed 100%);
+            --direction: ltr;
+        }
+
+        [dir="rtl"] {
+            --direction: rtl;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', 'Cairo', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            direction: var(--direction);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 4px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--dark-card);
+            padding: 0.25rem;
+            border-radius: 8px;
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--gradient);
+            color: var(--dark);
+        }
+
+        .section-nav {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        [dir="rtl"] .section-nav {
+            right: auto;
+            left: 2rem;
+        }
+
+        .section-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .section-dot.active {
+            background: var(--primary);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .section-dot::before {
+            content: attr(data-label);
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            white-space: nowrap;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        [dir="rtl"] .section-dot::before {
+            right: auto;
+            left: 25px;
+        }
+
+        .section-dot:hover::before {
+            opacity: 1;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 100px 10%;
+            position: relative;
+        }
+
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 212, 170, 0.15) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text .title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 212, 170, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morph 8s ease-in-out infinite;
+            object-fit: cover;
+            filter: grayscale(30%) contrast(1.1) brightness(1.05);
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            background: var(--gradient);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            z-index: -1;
+            opacity: 0.5;
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: var(--dark-card);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) { top: 15%; left: 5%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { bottom: 20%; right: 5%; animation-delay: 2s; }
+        .floating-element:nth-child(3) { top: 30%; right: 10%; animation-delay: 4s; }
+
+        [dir="rtl"] .floating-element:nth-child(1) { left: auto; right: 5%; }
+        [dir="rtl"] .floating-element:nth-child(2) { right: auto; left: 5%; }
+        [dir="rtl"] .floating-element:nth-child(3) { right: auto; left: 10%; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        [dir="rtl"] .section-title::after {
+            left: auto;
+            right: 0;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        #about {
+            background: var(--dark-card);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .about-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 212, 170, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .info-text h4 {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .info-text p {
+            font-weight: 500;
+        }
+
+        .about-description {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        #skills {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-category {
+            background: var(--dark-card);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 212, 170, 0.1);
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .skill-category h3 i {
+            color: var(--primary);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: scale(1.05);
+        }
+
+        #experience {
+            background: var(--dark-card);
+        }
+
+        .timeline {
+            position: relative;
+            margin-top: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--gradient);
+        }
+
+        [dir="rtl"] .timeline::before {
+            left: auto;
+            right: 50%;
+            transform: translateX(50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: calc(50% + 40px);
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        [dir="rtl"] .timeline-item {
+            padding-right: 0;
+            padding-left: calc(50% + 40px);
+            justify-content: flex-start;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: calc(50% + 40px);
+        }
+
+        [dir="rtl"] .timeline-item:nth-child(even) {
+            padding-left: 0;
+            padding-right: calc(50% + 40px);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--gradient);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        [dir="rtl"] .timeline-dot {
+            left: auto;
+            right: 50%;
+            transform: translateX(50%);
+        }
+
+        .timeline-content {
+            background: var(--dark);
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 450px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .timeline-date {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-company {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .timeline-description {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        #education {
+            position: relative;
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .education-card {
+            background: var(--dark-card);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .education-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .education-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .education-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .education-year {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-degree {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-school {
+            color: var(--text-muted);
+        }
+
+        #languages {
+            background: var(--dark-card);
+        }
+
+        .languages-grid {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .language-card {
+            text-align: center;
+            padding: 3rem;
+            background: var(--dark);
+            border-radius: 20px;
+            min-width: 200px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s ease;
+        }
+
+        .language-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.2);
+        }
+
+        .language-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .language-card:nth-child(1) .language-icon { color: #e63946; }
+        .language-card:nth-child(2) .language-icon { color: #457b9d; }
+        .language-card:nth-child(3) .language-icon { color: #2a9d8f; }
+
+        .language-name {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .language-level {
+            color: var(--text-muted);
+        }
+
+        #contact {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--dark-card);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        [dir="rtl"] .contact-item {
+            flex-direction: row-reverse;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            border-color: var(--primary);
+        }
+
+        [dir="rtl"] .contact-item:hover {
+            transform: translateX(-10px);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .contact-details h4 {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-details p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        [dir="rtl"] .social-links {
+            flex-direction: row-reverse;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--dark-card);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .hero-image img {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            [dir="rtl"] .timeline::before {
+                left: auto;
+                right: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                padding-left: 60px;
+                padding-right: 0;
+            }
+
+            [dir="rtl"] .timeline-item,
+            [dir="rtl"] .timeline-item:nth-child(even) {
+                padding-right: 60px;
+                padding-left: 0;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            [dir="rtl"] .timeline-dot {
+                left: auto;
+                right: 20px;
+            }
+
+            .section-nav {
+                display: none;
+            }
+
+            section {
+                padding: 80px 5%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">KM</div>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="#home" data-i18n="nav.home">Home</a></li>
+                <li><a href="#about" data-i18n="nav.about">About</a></li>
+                <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+                <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+                <li><a href="#education" data-i18n="nav.education">Education</a></li>
+                <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="fr">FR</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="ar">AR</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="section-nav">
+        <div class="section-dot active" data-section="home" data-label="Home"></div>
+        <div class="section-dot" data-section="about" data-label="About"></div>
+        <div class="section-dot" data-section="skills" data-label="Skills"></div>
+        <div class="section-dot" data-section="experience" data-label="Experience"></div>
+        <div class="section-dot" data-section="education" data-label="Education"></div>
+        <div class="section-dot" data-section="languages" data-label="Languages"></div>
+        <div class="section-dot" data-section="contact" data-label="Contact"></div>
+    </div>
+
+    <section id="home">
+        <div class="hero-bg"></div>
+        <div class="floating-element">
+            <i data-lucide="headphones" style="color: var(--primary);"></i>
+        </div>
+        <div class="floating-element">
+            <i data-lucide="monitor" style="color: var(--secondary);"></i>
+        </div>
+        <div class="floating-element">
+            <i data-lucide="wifi" style="color: var(--primary);"></i>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1><span data-i18n="hero.greeting">Hi, I'm</span> <span>Khemais Maaroufi</span></h1>
+                <p class="title" data-i18n="hero.title">IT Support Technician</p>
+                <p data-i18n="hero.desc">Dynamic and autonomous developer with great adaptability. Passionate about taking on challenges and new technologies.</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">2+</div>
+                        <div class="stat-label" data-i18n="hero.years">Years Exp.</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label" data-i18n="hero.projects">Tickets</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label" data-i18n="hero.clients">Users</div>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary" data-i18n="hero.hire">Hire Me</a>
+                    <a href="#experience" class="btn btn-outline" data-i18n="hero.work">View Work</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="my photo.jpg" alt="Khemais Maaroufi">
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <p class="section-subtitle reveal" data-i18n="about.subtitle">About Me</p>
+        <h2 class="section-title reveal" data-i18n="about.title">IT Support Professional</h2>
+        <div class="about-grid">
+            <div class="about-info reveal">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i data-lucide="map-pin"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4 data-i18n="about.location">Location</h4>
+                        <p>Tunis, Tunisia</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i data-lucide="mail"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4 data-i18n="about.email">Email</h4>
+                        <p>khamais.sil@gmail.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i data-lucide="phone"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4 data-i18n="about.phone">Phone</h4>
+                        <p>+216 25 883 997</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i data-lucide="briefcase"></i>
+                    </div>
+                    <div class="info-text">
+                        <h4 data-i18n="about.role">Current Role</h4>
+                        <p data-i18n="about.roleText">IT Support N1</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-description reveal">
+                <p data-i18n="about.desc1">Young dynamic developer, autonomous and rigorous, with great adaptability. I like to take on challenges and am passionate about new technologies.</p>
+                <br>
+                <p data-i18n="desc2">Currently working as IT Support N1 at UHD - Carrefour, providing first-level technical support to users, managing tickets, and resolving hardware/software issues.</p>
+                <br>
+                <p data-i18n="desc3">Previously worked as an IT System Technician and Web Developer, gaining diverse experience in system administration, ticketing systems, and web development with Java Spring Boot.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <p class="section-subtitle reveal" data-i18n="skills.subtitle">Skills & Expertise</p>
+        <h2 class="section-title reveal" data-i18n="skills.title">Technical Proficiency</h2>
+        <div class="skills-grid">
+            <div class="skill-category reveal">
+                <h3><i class="fas fa-headset"></i> <span data-i18n="skills.itSupport">IT Support</span></h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">SAP S4/HANA</span>
+                    <span class="skill-tag">SCSM</span>
+                    <span class="skill-tag">Ticketing</span>
+                    <span class="skill-tag">Remote Support</span>
+                    <span class="skill-tag">RDP/VNC</span>
+                    <span class="skill-tag">User Assistance</span>
+                </div>
+            </div>
+            <div class="skill-category reveal">
+                <h3><i class="fas fa-tools"></i> <span data-i18n="skills.hardware">Hardware & Software</span></h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Hardware Repair</span>
+                    <span class="skill-tag">Software Installation</span>
+                    <span class="skill-tag">Windows</span>
+                    <span class="skill-tag">System Config</span>
+                    <span class="skill-tag">Troubleshooting</span>
+                </div>
+            </div>
+            <div class="skill-category reveal">
+                <h3><i class="fas fa-network-wired"></i> <span data-i18n="skills.system">System & Network</span></h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Network Basics</span>
+                    <span class="skill-tag">VMware</span>
+                    <span class="skill-tag">vSphere</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">POS Systems</span>
+                </div>
+            </div>
+            <div class="skill-category reveal">
+                <h3><i class="fas fa-chart-bar"></i> <span data-i18n="skills.reports">Reporting Tools</span></h3>
+                <div class="skill-tags">
+                    <span class="skill-tag">Business Object</span>
+                    <span class="skill-tag">Excel</span>
+                    <span class="skill-tag">Data Analysis</span>
+                    <span class="skill-tag">Statistics</span>
+                    <span class="skill-tag">Documentation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <p class="section-subtitle reveal" data-i18n="experience.subtitle">Work Experience</p>
+        <h2 class="section-title reveal" data-i18n="experience.title">Professional Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <p class="timeline-date">22 Aout 2024 - <span data-i18n="exp1.present">Aujourd'hui</span></p>
+                    <h3 class="timeline-title" data-i18n="exp1.title">Support informatique N1</h3>
+                    <p class="timeline-company">UHD - Carrefour, La Marsa Tunis</p>
+                    <p class="timeline-description" data-i18n="exp1.desc">Fournir un support de premier niveau aux utilisateurs internes, résoudre les problèmes de matériel et de logiciels. Identifier, enregistrer et résoudre les incidents techniques.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <p class="timeline-date">27 février 2024 - 03 mai 2024</p>
+                    <h3 class="timeline-title" data-i18n="exp2.title">Technicien système informatique</h3>
+                    <p class="timeline-company">SMLTP, Ezzahra Tunis</p>
+                    <p class="timeline-description" data-i18n="exp2.desc">Administration du système de billettique SNTRI. Installation, configuration et maintenance des terminaux de point de vente. Création de rapports statistiques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <p class="section-subtitle reveal" data-i18n="education.subtitle">Education</p>
+        <h2 class="section-title reveal" data-i18n="education.title">Academic Background</h2>
+        <div class="education-grid">
+            <div class="education-card reveal">
+                <p class="education-year">2022</p>
+                <h3 class="education-degree" data-i18n="edu1.degree">Licence Génie Logiciel et Systèmes d'Information</h3>
+                <p class="education-school">Institut Supérieur d'Informatique de Tunis - ISI Ariana</p>
+                <p class="education-school">Université de Tunis El Manar</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="languages">
+        <p class="section-subtitle reveal" data-i18n="lang.subtitle">Languages</p>
+        <h2 class="section-title reveal" data-i18n="lang.title">Communication Skills</h2>
+        <div class="languages-grid">
+            <div class="language-card reveal">
+                <div class="language-icon">🇹🇳</div>
+                <h3 class="language-name">العربية</h3>
+                <p class="language-level" data-i18n="lang.ar">Native</p>
+            </div>
+            <div class="language-card reveal">
+                <div class="language-icon">🇫🇷</div>
+                <h3 class="language-name">Français</h3>
+                <p class="language-level" data-i18n="lang.fr">Professional</p>
+            </div>
+            <div class="language-card reveal">
+                <div class="language-icon">🇬🇧</div>
+                <h3 class="language-name">English</h3>
+                <p class="language-level" data-i18n="lang.en">Professional</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="hero-bg"></div>
+        <p class="section-subtitle reveal" data-i18n="contact.subtitle">Get In Touch</p>
+        <h2 class="section-title reveal" data-i18n="contact.title">Let's Work Together</h2>
+        <div class="contact-grid">
+            <div class="contact-info reveal">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i data-lucide="mail"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4 data-i18n="contact.email">Email</h4>
+                        <p>khamais.sil@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i data-lucide="phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4 data-i18n="contact.phone">Phone</h4>
+                        <p>+216 25 883 997</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i data-lucide="map-pin"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4 data-i18n="contact.location">Location</h4>
+                        <p>Tunis, Tunisia</p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://linkedin.com/in/khamais-maaroufi" target="_blank" class="social-link">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/khamaismaaroufi" target="_blank" class="social-link">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:khamais.sil@gmail.com" class="social-link">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const translations = {
+            fr: {
+                "nav.home": "Accueil",
+                "nav.about": "À propos",
+                "nav.skills": "Compétences",
+                "nav.experience": "Expérience",
+                "nav.education": "Éducation",
+                "nav.contact": "Contact",
+                "hero.greeting": "Bonjour, je suis",
+                "hero.title": "Technicien Support IT",
+                "hero.desc": "Technicien IT dynamique et rigoureux, avec une grande adaptabilité. J'aime relever des défis et je suis passionné par les nouvelles technologies.",
+                "hero.years": "Ans Exp.",
+                "hero.projects": "Tickets",
+                "hero.clients": "Utilisateurs",
+                "hero.hire": "Contactez-moi",
+                "hero.work": "Voir l'expérience",
+                "about.subtitle": "À propos",
+                "about.title": "Professionnel Support IT",
+                "about.location": "Localisation",
+                "about.email": "Email",
+                "about.phone": "Téléphone",
+                "about.role": "Poste actuel",
+                "about.roleText": "Support informatique N1",
+                "about.desc1": "Je suis un technicien IT dynamique, autonome et rigoureux, avec une grande adaptabilité. J'aime relever des défis et je suis passionné par les nouvelles technologies.",
+                "desc2": "Currently working as IT Support N1 at UHD - Carrefour, providing first-level technical support to users, managing tickets, and resolving hardware/software issues.",
+                "desc3": "Previously worked as IT System Technician and Web Developer, gaining diverse experience in system administration, ticketing systems, and web development.",
+                "skills.subtitle": "Compétences",
+                "skills.title": "Compétences Techniques",
+                "skills.itSupport": "Support IT",
+                "skills.hardware": "Matériel & Logiciel",
+                "skills.system": "Système & Réseau",
+                "skills.reports": "Outils de Rapport",
+                "experience.subtitle": "Expérience",
+                "experience.title": "Parcours Professionnel",
+                "exp1.present": "Aujourd'hui",
+                "exp1.title": "Support informatique N1",
+                "exp1.desc": "Fournir un support de premier niveau aux utilisateurs internes, résoudre les problèmes de matériel et de logiciels. Identifier, enregistrer et résoudre les incidents techniques.",
+                "exp2.title": "Technicien système informatique",
+                "exp2.desc": "Administration du système de billettique SNTRI. Installation, configuration et maintenance des terminaux de point de vente. Création de rapports statistiques.",
+                "exp3.title": "Développeur WEB",
+                "exp3.desc": "Modification et amélioration d'un système ERP basé sur Java Spring Boot.",
+                "education.subtitle": "Éducation",
+                "education.title": "Formation",
+                "edu1.degree": "Licence Génie Logiciel et Systèmes d'Information",
+                "lang.subtitle": "Langues",
+                "lang.title": "Compétences Linguistiques",
+                "lang.ar": "Natif",
+                "lang.fr": "Professionnel",
+                "lang.en": "Professionnel",
+                "contact.subtitle": "Contactez-moi",
+                "contact.title": "Travaillons Ensemble",
+                "contact.email": "Email",
+                "contact.phone": "Téléphone",
+                "contact.location": "Localisation"
+            },
+            en: {
+                "nav.home": "Home",
+                "nav.about": "About",
+                "nav.skills": "Skills",
+                "nav.experience": "Experience",
+                "nav.education": "Education",
+                "nav.contact": "Contact",
+                "hero.greeting": "Hi, I'm",
+                "hero.title": "IT Support Technician",
+                "hero.desc": "Dynamic and rigorous IT technician with great adaptability. I like to take on challenges and am passionate about new technologies.",
+                "hero.years": "Years Exp.",
+                "hero.projects": "Tickets",
+                "hero.clients": "Users",
+                "hero.hire": "Contact Me",
+                "hero.work": "View Experience",
+                "about.subtitle": "About Me",
+                "about.title": "IT Support Professional",
+                "about.location": "Location",
+                "about.email": "Email",
+                "about.phone": "Phone",
+                "about.role": "Current Role",
+                "about.roleText": "IT Support N1",
+                "about.desc1": "Dynamic and rigorous IT technician with great adaptability. I like to take on challenges and am passionate about new technologies.",
+                "desc2": "Currently working as IT Support N1 at UHD - Carrefour, providing first-level technical support to users, managing tickets, and resolving hardware/software issues.",
+                "desc3": "Previously worked as IT System Technician and Web Developer, gaining diverse experience in system administration and POS systems.",
+                "skills.subtitle": "Skills & Expertise",
+                "skills.title": "Technical Proficiency",
+                "skills.itSupport": "IT Support",
+                "skills.hardware": "Hardware & Software",
+                "skills.system": "System & Network",
+                "skills.reports": "Reporting Tools",
+                "experience.subtitle": "Work Experience",
+                "experience.title": "Professional Journey",
+                "exp1.present": "Present",
+                "exp1.title": "IT Support N1",
+                "exp1.desc": "Providing first-level support to internal users, resolving hardware and software issues. Identifying and resolving technical incidents.",
+                "exp2.title": "IT System Technician",
+                "exp2.desc": "SNTRI ticketing system administration. POS terminal configuration and maintenance. Statistical reports creation.",
+                "exp3.title": "Web Developer",
+                "exp3.desc": "Modification and improvement of an ERP system based on Java Spring Boot.",
+                "education.subtitle": "Education",
+                "education.title": "Academic Background",
+                "edu1.degree": "Bachelor's in Software Engineering & Information Systems",
+                "lang.subtitle": "Languages",
+                "lang.title": "Communication Skills",
+                "lang.ar": "Native",
+                "lang.fr": "Professional",
+                "lang.en": "Professional",
+                "contact.subtitle": "Get In Touch",
+                "contact.title": "Let's Work Together",
+                "contact.email": "Email",
+                "contact.phone": "Phone",
+                "contact.location": "Location"
+            },
+            ar: {
+                "nav.home": "الرئيسية",
+                "nav.about": "من أنا",
+                "nav.skills": "المهارات",
+                "nav.experience": "الخبرة",
+                "nav.education": "التعليم",
+                "nav.contact": "اتصل بي",
+                "hero.greeting": "مرحبا، أنا",
+                "hero.title": "فني دعم IT",
+                "hero.desc": "فني IT ديناميكي وصارم مع قدرة عالية على التكيف. أحب التحديات وشغوف بالتكنولوجيا الجديدة.",
+                "hero.years": "سنوات الخبرة",
+                "hero.projects": "التذاكر",
+                "hero.clients": "المستخدمون",
+                "hero.hire": "اتصل بي",
+                "hero.work": "عرض الخبرة",
+                "about.subtitle": "من أنا",
+                "about.title": "محترف دعم IT",
+                "about.location": "الموقع",
+                "about.email": "البريد الإلكتروني",
+                "about.phone": "الهاتف",
+                "about.role": "المنصب الحالي",
+                "about.roleText": "دعم تقني N1",
+                "about.desc1": "فني IT شاب ديناميكي ومستقل صارم مع قدرة عالية على التكيف. أحب التحديات وشغوف بالتكنولوجيا الجديدة.",
+                "desc2": "أعمل حالياً كدعم تقني N1 في UHD - كارفور، حيث أقدم الدعم الفني من المستوى الأول وإدارة التذاكر.",
+                "desc3": "عملت سابقاً كمهندس أنظمة، اكتسبت خبرة متنوعة في إدارة الأنظمة ونقاط البيع.",
+                "skills.subtitle": "المهارات والخبرات",
+                "skills.title": "الكفاءة التقنية",
+                "skills.itSupport": "دعم IT",
+                "skills.hardware": "العتاد والبرمجيات",
+                "skills.system": "الأنظمة والشبكات",
+                "skills.reports": "أدوات التقارير",
+                "experience.subtitle": "الخبرة المهنية",
+                "experience.title": "مسيرتي المهنية",
+                "exp1.present": "حتى الآن",
+                "exp1.title": "دعم تقني N1",
+                "exp1.desc": "تقديم الدعم من المستوى الأول للمستخدمين، حل مشاكل الأجهزة والبرمجيات، تسجيل وحل الحوادث التقنية.",
+                "exp2.title": "مهندس أنظمة",
+                "exp2.desc": "إدارة نظام التذاكر SNTRI. تركيب وصيانة نقاط البيع. إنشاء التقارير الإحصائية.",
+                "exp3.title": "مطور ويب",
+                "exp3.desc": "تعديل وتحسين نظام ERP مبني على Java Spring Boot.",
+                "education.subtitle": "التعليم",
+                "education.title": "الخلفية الأكاديمية",
+                "edu1.degree": "إجازة في هندسة البرمجيات ونظم المعلومات",
+                "lang.subtitle": "اللغات",
+                "lang.title": "المهارات اللغوية",
+                "lang.ar": "أصلي",
+                "lang.fr": "مهني",
+                "lang.en": "مهني",
+                "contact.subtitle": "تواصل معي",
+                "contact.title": "لنتعاون معاً",
+                "contact.email": "البريد الإلكتروني",
+                "contact.phone": "الهاتف",
+                "contact.location": "الموقع"
+            }
+        };
+
+        let currentLang = 'fr';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            document.querySelectorAll('.section-dot').forEach(dot => {
+                const label = dot.dataset.section;
+                const labels = {
+                    home: { fr: 'Accueil', en: 'Home', ar: 'رئيسية' },
+                    about: { fr: 'À propos', en: 'About', ar: 'من أنا' },
+                    skills: { fr: 'Compétences', en: 'Skills', ar: 'المهارات' },
+                    experience: { fr: 'Expérience', en: 'Experience', ar: 'الخبرة' },
+                    education: { fr: 'Éducation', en: 'Education', ar: 'التعليم' },
+                    languages: { fr: 'Langues', en: 'Languages', ar: 'اللغات' },
+                    contact: { fr: 'Contact', en: 'Contact', ar: 'اتصل بي' }
+                };
+                dot.dataset.label = labels[label][lang];
+            });
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+        });
+
+        lucide.createIcons();
+
+        const sections = document.querySelectorAll('section');
+        const dots = document.querySelectorAll('.section-dot');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    dots.forEach(dot => {
+                        dot.classList.remove('active');
+                        if (dot.dataset.section === id) {
+                            dot.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const sectionId = dot.dataset.section;
+                document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
